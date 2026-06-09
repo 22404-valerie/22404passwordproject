@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="bg">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PinkPass</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="background-decorations">
+    <div class="circle circle-1"></div>
+    <div class="circle circle-2"></div>
+  </div>
+
+  <main class="app-container">
+    <header>
+      <h1>PinkPass</h1>
+      <p class="subtitle">Secure Password Manager</p>
+    </header>
+
+    <!-- Generator Section -->
+    <section class="card generator-card">
+      <div class="output-container">
+        <input type="text" id="password-display" readonly placeholder="Generirana parola">
+        <button id="copy-btn" class="icon-btn" title="Kopiraj">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" class="feather feather-copy">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="strength-bar-container">
+        <div id="strength-indicator" class="strength-indicator"></div>
+        <span id="strength-label">Sila: -</span>
+      </div>
+
+      <div class="settings-container">
+        <div class="setting-row">
+          <label for="length-slider">Duljina: <span id="length-val">16</span></label>
+          <input type="range" id="length-slider" min="6" max="32" value="16">
+        </div>
+
+        <div class="checkbox-grid">
+          <label class="checkbox-container">
+            <input type="checkbox" id="include-uppercase" checked>
+            <span class="checkmark"></span>
+            Golemi bukvi (A-Z)
+          </label>
+
+          <label class="checkbox-container">
+            <input type="checkbox" id="include-lowercase" checked>
+            <span class="checkmark"></span>
+            Malki bukvi (a-z)
+          </label>
+
+          <label class="checkbox-container">
+            <input type="checkbox" id="include-numbers" checked>
+            <span class="checkmark"></span>
+            Chisla (0-9)
+          </label>
+
+          <label class="checkbox-container">
+            <input type="checkbox" id="include-symbols" checked>
+            <span class="checkmark"></span>
+            Simvoli (!@#$)
+          </label>
+        </div>
+      </div>
+
+      <button id="generate-btn" class="primary-btn">Generirai parola</button>
+    </section>
+
+    <!-- Save Password Section -->
+    <section class="card save-card">
+      <h2>Zapazi parolata</h2>
+      <form id="save-form" class="save-form">
+        <div class="input-group">
+          <input type="text" id="save-label" required placeholder=" ">
+          <label for="save-label">Za kude e? (napr. Google, Instagram)</label>
+        </div>
+
+        <div class="input-group">
+          <input type="text" id="save-username" placeholder=" ">
+          <label for="save-username">Potrebitelsko ime / Email</label>
+        </div>
+
+        <div class="input-group">
+          <input type="text" id="save-password" required readonly placeholder=" ">
+          <label for="save-password">Parola</label>
+        </div>
+
+        <button type="submit" class="secondary-btn">Zapishi v bazata</button>
+      </form>
+    </section>
+
+    <!-- Saved Passwords List -->
+    <section class="saved-section">
+      <h2>Zapazeni paroli</h2>
+      <div id="passwords-list" class="passwords-list">
+        <div class="loading-state">Zarejdane...</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

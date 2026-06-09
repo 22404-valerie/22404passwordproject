@@ -1,0 +1,36 @@
+services:
+  # Usluga za bazata danni (MongoDB)
+  db:
+    image: mongo:6.0
+    container_name: pinkpass-db
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    restart: always
+
+  # Usluga za backend API (Node.js)
+  backend:
+    build: ./backend
+    container_name: pinkpass-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - MONGO_URI=mongodb://db:27017/passgen
+      - PORT=5000
+    depends_on:
+      - db
+    restart: always
+
+  # Usluga za ueb interfeisa (Nginx reverse-proxy)
+  frontend:
+    build: ./frontend
+    container_name: pinkpass-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: always
+
+volumes:
+  mongo-data:
