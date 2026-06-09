@@ -83,25 +83,8 @@ docker compose down
 
 3. Отворете файла frontend/index.html директно във вашия уеб браузър (двоен клик във файловия мениджър). JS кодът ще засече, че е пуснат като локален файл и ще се свърже директно с бакенд сървъра на http://localhost:5000.
 
-## Инструкции за Docker Hub
-
-За да качите образите в личния си Docker Hub профил:
-
-1. Влезте в Docker профила си от терминала:
-   
-   docker login
-
-2. Изградете двата отделни образа с вашия таг (заменете "yourusername" с потребителското си име в Docker Hub):
-
-   # Бакенд образ
+## Docker Hub
+# Бакенд образ
    docker build -t yourusername/pinkpass-backend:latest ./backend
-   
-   # Фронтенд образ
+# Фронтенд образ
    docker build -t yourusername/pinkpass-frontend:latest ./frontend
-
-3. Качете ги в Docker Hub:
-
-   docker push yourusername/pinkpass-backend:latest
-   docker push yourusername/pinkpass-frontend:latest
-
-4. След това може да замените секциите `build` в compose.yml чрез `image: yourusername/pinkpass-backend:latest` и `image: yourusername/pinkpass-frontend:latest`.
